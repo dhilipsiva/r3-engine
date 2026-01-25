@@ -19,13 +19,13 @@ It is written in **100% Safe Rust** and natively cross-compiles to **WebAssembly
 
 We have successfully built the complete High-Performance Computing (HPC) backbone:
 
-✅ **Zero-Copy Loader:** Bypasses RAM. Streams multi-gigabyte models from SSD directly into the CPU L3 Cache.
-✅ **Ping-Pong Buffer Loop:** Zero heap allocations during autoregressive generation. The OS memory manager sleeps while the LLM runs.
-✅ **AVX-512 & SIMD128 Math:** Branchless integer math using CPU Bit-Population Counters (`VPOPCNTDQ`).
-✅ **Dual-Target Singularity:** Compiles to both Native Windows/Linux (AVX-512) and WebAssembly (SIMD128) using Cargo feature flags.
-✅ **Live Tokenizer:** Full integration with the HuggingFace LLaMA Tokenizer for text ingestion.
-✅ **Terminal UI:** Interactive chat interface with real-time token/sec metrics.
-✅ **Production Converter:** Downloads the official Microsoft `bitnet-b1.58-2B-4T` from HuggingFace, applies quantization, and builds the memory map.
+* **Zero-Copy Loader:** Bypasses RAM. Streams multi-gigabyte models from SSD directly into the CPU L3 Cache.
+* **Ping-Pong Buffer Loop:** Zero heap allocations during autoregressive generation. The OS memory manager sleeps while the LLM runs.
+* **AVX-512 & SIMD128 Math:** Branchless integer math using CPU Bit-Population Counters (`VPOPCNTDQ`).
+* **Dual-Target Singularity:** Compiles to both Native Windows/Linux (AVX-512) and WebAssembly (SIMD128) using Cargo feature flags.
+* **Live Tokenizer:** Full integration with the HuggingFace LLaMA Tokenizer for text ingestion.
+* **Terminal UI:** Interactive chat interface with real-time token/sec metrics.
+* **Production Converter:** Downloads the official Microsoft `bitnet-b1.58-2B-4T` from HuggingFace, applies quantization, and builds the memory map.
 
 ## 🚧 Pending (The Final Milestone)
 
