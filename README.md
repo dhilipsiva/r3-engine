@@ -15,6 +15,28 @@ It is written in **100% Safe Rust** and natively cross-compiles to **WebAssembly
 * **Throughput:** **80 - 117 Tokens / Second** (Single-threaded)
 * **Latency:** ~9ms per 2-Billion Parameter Forward Pass
 
+---
+
+## ⚙️ System Requirements
+
+To achieve the physics-defying speeds of the R3-Engine, your hardware must support modern vector extensions. 
+
+### **Native Target (Windows / Linux)**
+* **CPU:** **AMD Zen 4 / Zen 5** (Ryzen 7000 / 9000 Series) or **Intel** equivalents that support **AVX-512** (specifically the `VPOPCNTDQ` instruction).
+* **RAM:** **2 GB** (Extremely low memory footprint due to OS-level paging).
+* **Storage:** **NVMe Gen 4 SSD** strongly recommended (The engine streams weights directly from the drive via Zero-Copy `mmap`).
+* **OS:** Windows 10/11 or modern Linux.
+
+### **WebAssembly Target (Browser / Edge)**
+* **CPU:** Any modern processor.
+* **Browser:** Chrome, Firefox, Safari, or Edge (Must support **Wasm SIMD128**).
+
+### **Software Prerequisites**
+* **Rust Toolchain:** Version `1.75.0` or higher (Stable).
+* **Cargo Tools:** `miniserve` (for hosting the Wasm interface).
+
+---
+
 ## 🧠 What We Achieved (Current State)
 
 We have successfully built the complete High-Performance Computing (HPC) backbone:
@@ -26,6 +48,8 @@ We have successfully built the complete High-Performance Computing (HPC) backbon
 * **Live Tokenizer:** Full integration with the HuggingFace LLaMA Tokenizer for text ingestion.
 * **Terminal UI:** Interactive chat interface with real-time token/sec metrics.
 * **Production Converter:** Downloads the official Microsoft `bitnet-b1.58-2B-4T` from HuggingFace, applies quantization, and builds the memory map.
+
+---
 
 ## 🚧 Pending (The Final Milestone)
 
@@ -47,30 +71,53 @@ Most AI frameworks (llama.cpp, PyTorch) move massive F16 data buffers between th
 
 ---
 
-## 💻 Quick Start
+## 💻 Commands & Quick Start
 
-### 1. Build the Weights (Native)
-Downloads the 2B model and builds the `.r3` engine file.
+### Step 1: Install Rust & Tools
+```bash
+# Install the Wasm target
+rustup target add wasm32-unknown-unknown
+
+# Install the Wasm dev server
+cargo install miniserve
+
+```
+
+### Step 2: Build the Matrix (Native)
+
+This command will contact HuggingFace, download the 6GB Microsoft model, quantize the weights to 1.58-bit, and generate the `bitnet-2b-full.r3` cache-aligned engine file.
+
 ```bash
 cargo run --release --bin r3-converter --features native-io
 
 ```
 
-### 2. Run the Local Chatbot (Native)
+### Step 3: Run the Local Terminal AI (Native)
+
+Execute the Zero-Copy AVX-512 chat loop directly in your terminal.
 
 ```bash
 cargo run --release --bin r3-engine --features native-io
 
 ```
 
-### 3. Build for the Browser (Wasm)
+### Step 4: Run in the Browser (Wasm)
 
-Compiles the pure-math inference engine to WebAssembly.
+Compile the pure-math inference engine to WebAssembly, stripping out all OS dependencies.
 
 ```bash
+# 1. Compile the Wasm binary
 cargo build --target wasm32-unknown-unknown --release
 
+# 2. Copy the binary to the web folder
+cp target/wasm32-unknown-unknown/release/r3_engine.wasm www/
+
+# 3. Serve the interface
+miniserve . 
+
 ```
+
+*Open `http://localhost:8080/www/index.html` in Chrome.*
 
 ---
 
